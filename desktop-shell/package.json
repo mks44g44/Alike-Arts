@@ -1,0 +1,198 @@
+{
+  "name": "alike-arts",
+  "productName": "Alike Arts",
+  "version": "1.6.0",
+  "description": "Alike Arts - drawing, comic and animation studio by Alike",
+  "author": "Alike",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.alike.arts",
+    "productName": "Alike Arts",
+    "copyright": "Copyright (c) 2026 Alike",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "icon.png"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Alike Arts",
+      "artifactName": "Alike Arts Setup ${version}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Alike Arts Portable ${version}.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": "alike",
+        "name": "Alike Arts project",
+        "description": "Alike Arts project",
+        "role": "Editor",
+        "mimeType": "application/x-alike-arts",
+        "icon": "build/icon"
+      }
+    ],
+    "afterPack": "./afterPack.js",
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icons",
+      "category": "Graphics",
+      "executableName": "alike-arts",
+      "synopsis": "Drawing, comic and animation studio",
+      "description": "Alike Arts is a 2D drawing, comic and animation studio by Alike.",
+      "mimeTypes": [
+        "application/x-alike-arts",
+        "application/x-krita",
+        "image/avif",
+        "image/bmp",
+        "image/gif",
+        "image/jpeg",
+        "image/openraster",
+        "image/png",
+        "image/qoi",
+        "image/svg+xml",
+        "image/tiff",
+        "image/vnd.adobe.photoshop",
+        "image/vnd.microsoft.icon",
+        "image/webp",
+        "image/x-portable-arbitrarymap",
+        "image/x-portable-bitmap",
+        "image/x-portable-graymap",
+        "image/x-portable-pixmap",
+        "image/x-tga"
+      ],
+      "desktop": {
+        "entry": {
+          "Name": "Alike Arts",
+          "Comment": "Draw, make comics and animate",
+          "Keywords": "draw;paint;comic;animation;sketch;art;",
+          "StartupWMClass": "Alike Arts"
+        }
+      },
+      "artifactName": "Alike Arts ${version} Linux ${arch}.${ext}",
+      "maintainer": "Alike",
+      "vendor": "Alike"
+    },
+    "deb": {
+      "artifactName": "alike-arts_${version}_amd64.${ext}",
+      "packageCategory": "graphics",
+      "priority": "optional"
+    },
+    "appImage": {
+      "artifactName": "Alike Arts ${version} Linux.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.graphics-design",
+      "artifactName": "Alike Arts ${version} Mac ${arch}.${ext}",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true,
+      "minimumSystemVersion": "12.0",
+      "extendInfo": {
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "Picture",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "CFBundleTypeExtensions": [
+              "png",
+              "jpg",
+              "jpeg",
+              "webp",
+              "gif",
+              "bmp",
+              "tif",
+              "tiff",
+              "tga",
+              "ico",
+              "psd",
+              "ora",
+              "kra",
+              "svg",
+              "avif",
+              "qoi",
+              "ppm",
+              "pgm",
+              "pbm",
+              "pam"
+            ]
+          }
+        ],
+        "NSHumanReadableCopyright": "Copyright (c) 2026 Alike"
+      }
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "ag-psd": "^34.1.0",
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0",
+    "resedit": "^3.1.0"
+  }
+}

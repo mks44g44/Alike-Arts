@@ -1,0 +1,32 @@
+HOW TO BUILD ALIKE ARTS 1.6
+
+You need Node.js 20 or newer. All the builds below were made on Linux.
+
+1. Put these files in one folder: main.js, preload.js, package.json,
+   afterPack.js, installer.nsi, and a "build" folder holding icon.ico,
+   icon.icns and an "icons" folder of PNGs (16x16.png ... 512x512.png).
+2. Copy the whole "source" folder (one level up) into it and name the copy "app".
+   Unzip app/fonts/font-files.zip into app/fonts.
+3. In that folder run:   npm install
+
+WINDOWS
+   npx electron-builder --win portable --x64
+   makensis installer.nsi        (NSIS 3; packs dist/win-unpacked into the Setup .exe)
+
+LINUX  (AppImage and .tar.gz)
+   npx electron-builder --linux
+   afterPack.js puts a small "alike-arts" start script beside the program
+   ("alike-arts.bin"). It uses Chromium's sandbox helper when the .deb has
+   installed it, and starts without it otherwise.
+   The .deb was packed by hand with dpkg-deb from linux-unpacked: files in
+   /opt/Alike Arts, /usr/bin/alike-arts link, desktop entry, icons, a MIME type
+   for .alike, and a postinst that sets chrome-sandbox to 4755.
+
+MAC  (zip, Apple chips and Intel)
+   npx electron-builder --mac
+   afterPack.js signs the app ad hoc with rcodesign (apple-codesign 0.29, from
+   github.com/indygreg/apple-platform-rs). Put it at tools/rcodesign or set
+   RCODESIGN. To remove the "cannot check for malware" question, sign with an
+   Apple Developer ID and notarize the app on a Mac instead.
+
+To try it without building:   npx electron .
